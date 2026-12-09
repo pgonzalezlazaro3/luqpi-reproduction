@@ -1,0 +1,55 @@
+per-set done, 82 s
+shots done, 102 s
+tuned once (uniform): {'svm': (50, 0.1), 'svm_cv': 0.915, 'svmplus': (100, 0.1, 1, 1), 'svmplus_cv': 0.9199999999999999}, 147 s
+tuned once (light boundary): {'svm': (100, 1), 'svm_cv': 0.89, 'svmplus': (10, 1, 1, 1e-05), 'svmplus_cv': 0.8949999999999999}, 192 s
+tuned once (hard boundary): {'svm': (1000, 1), 'svm_cv': 0.8049999999999999, 'svmplus': (1, 0.01, 100, 0.0001), 'svmplus_cv': 0.875}, 236 s
+  protocol privileged         regime  n_train  n_splits  acc_svm  acc_svmplus    gain  ci_low  ci_high  wins  losses  wilcoxon_p  failed_fits
+   per-set      exact        uniform       15        30  87.5110      87.2471 -0.2639 -0.8198   0.2921    13      14      0.5561            0
+   per-set      exact        uniform       20        30  86.7874      86.5813 -0.2061 -0.8484   0.4362    11      14      0.4194            0
+   per-set      exact        uniform       30        30  88.5977      89.1206  0.5229 -0.0912   1.1370    17       9      0.1095            0
+   per-set      exact        uniform       40        30  89.9251      90.7014  0.7764  0.1315   1.4212    16       7      0.0344            0
+   per-set      exact        uniform       50        30  90.4204      90.7774  0.3569 -0.3504   1.0643    20       8      0.1214            0
+   per-set      exact        uniform      100        30  93.2826      94.4582  1.1755  0.3884   1.9627    18       7      0.0058            0
+   per-set      exact light boundary       15        30  83.8786      83.6148 -0.2639 -1.6062   1.0785    16      11      0.4710            0
+   per-set      exact light boundary       20        30  87.9122      89.1254  1.2132  0.0737   2.3527    16       6      0.0194            0
+   per-set      exact light boundary       30        30  92.4837      93.2234  0.7398 -0.0690   1.5485    14       9      0.1245            0
+   per-set      exact light boundary       40        30  93.2344      94.2926  1.0582  0.3741   1.7422    18       9      0.0035            0
+   per-set      exact light boundary       50        30  94.5826      95.5445  0.9619  0.3568   1.5670    19       7      0.0021            0
+   per-set      exact light boundary      100        30  98.1812      98.4981  0.3169  0.1377   0.4960    23       6      0.0027            0
+   per-set      exact  hard boundary       15        30  79.1674      80.2726  1.1052 -2.0869   4.2974    16       7      0.2123            0
+   per-set      exact  hard boundary       20        30  81.7727      86.5665  4.7939  0.8801   8.7076    17       6      0.0054            0
+   per-set      exact  hard boundary       30        30  91.0309      92.5906  1.5597 -0.2215   3.3409    17       8      0.0191            0
+   per-set      exact  hard boundary       40        30  95.6655      96.6127  0.9472  0.2434   1.6511    16      12      0.0312            0
+   per-set      exact  hard boundary       50        30  96.9601      97.2565  0.2964 -0.0906   0.6835    18       9      0.0172            0
+   per-set      exact  hard boundary      100        30  99.0684      99.1920  0.1236 -0.0406   0.2877    16      12      0.1710            0
+   per-set 1000 shots  hard boundary       15        30  79.1674      79.9003  0.7329 -2.5007   3.9665    12      10      0.8202            0
+   per-set 1000 shots  hard boundary       20        30  81.7727      86.6784  4.9058  0.9437   8.8678    17       6      0.0042            0
+   per-set 1000 shots  hard boundary       30        30  91.0309      92.4985  1.4676 -0.2912   3.2264    17       7      0.0267            0
+   per-set 1000 shots  hard boundary       40        30  95.6655      96.6277  0.9622  0.2465   1.6780    18      11      0.0218            0
+   per-set  100 shots  hard boundary       15        30  79.1674      80.9440  1.7766 -1.4200   4.9732    16       8      0.1336            0
+   per-set  100 shots  hard boundary       20        30  81.7727      86.4900  4.7173  1.6266   7.8080    19       4      0.0005            0
+   per-set  100 shots  hard boundary       30        30  91.0309      92.5520  1.5211 -0.2410   3.2832    19       7      0.0151            0
+   per-set  100 shots  hard boundary       40        30  95.6655      96.7266  1.0612  0.3252   1.7971    17      10      0.0076            0
+   per-set   10 shots  hard boundary       15        30  79.1674      80.7095  1.5421 -0.7701   3.8543    15       9      0.1747            0
+   per-set   10 shots  hard boundary       20        30  81.7727      86.3516  4.5789  1.7834   7.3744    20       3      0.0004            0
+   per-set   10 shots  hard boundary       30        30  91.0309      92.4272  1.3963 -0.4142   3.2068    17       9      0.0535            0
+   per-set   10 shots  hard boundary       40        30  95.6655      96.6577  0.9922  0.2638   1.7206    19      10      0.0136            0
+tuned-once      exact        uniform       15        30  86.1067      85.3914 -0.7153 -1.4287  -0.0020     5      16      0.0475            0
+tuned-once      exact        uniform       20        30  86.0365      85.7097 -0.3269 -1.4722   0.8185    14      14      0.7412            0
+tuned-once      exact        uniform       30        30  88.1848      88.0808 -0.1040 -0.8304   0.6224    10      19      0.3094            0
+tuned-once      exact        uniform       40        30  88.4562      89.6373  1.1811  0.2308   2.1313    16      14      0.0397            0
+tuned-once      exact        uniform       50        30  89.5251      90.6836  1.1585  0.5058   1.8112    23       7      0.0012            0
+tuned-once      exact        uniform      100        30  90.9918      93.1305  2.1388  1.2685   3.0091    25       5      0.0001            0
+tuned-once      exact light boundary       15        30  86.4409      86.5201  0.0792 -0.0645   0.2228     8       2      0.1238            0
+tuned-once      exact light boundary       20        30  91.5489      91.4988 -0.0501 -0.2618   0.1617    12      10      0.8963            0
+tuned-once      exact light boundary       30        30  93.8295      93.7819 -0.0475 -0.2536   0.1585    11       8      0.7626            0
+tuned-once      exact light boundary       40        30  94.8591      94.8621  0.0030 -0.2809   0.2869    13      13      0.8386            0
+tuned-once      exact light boundary       50        30  96.3460      96.4489  0.1028 -0.0904   0.2961    13      15      0.4245            0
+tuned-once      exact light boundary      100        30  98.2288      98.2224 -0.0063 -0.1656   0.1529    13      10      0.9393            0
+tuned-once      exact  hard boundary       15        30  83.4535      82.2076 -1.2460 -5.5447   3.0527    13      17      0.4843            0
+tuned-once      exact  hard boundary       20        30  90.7627      92.8298  2.0671 -1.9348   6.0691    23       7      0.0058            0
+tuned-once      exact  hard boundary       30        30  94.6286      95.2466  0.6179 -2.3228   3.5587    22       7      0.0007            0
+tuned-once      exact  hard boundary       40        30  96.7236      97.4311  0.7074 -0.2601   1.6749    22       8      0.0018            0
+tuned-once      exact  hard boundary       50        30  97.8312      98.3273  0.4961  0.0825   0.9096    23       7      0.0033            0
+tuned-once      exact  hard boundary      100        30  99.1603      99.3251  0.1648  0.0360   0.2936    19       9      0.0222            0
+total 236 s; SVM+ fits that failed: 0
