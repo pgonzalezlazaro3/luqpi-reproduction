@@ -2,7 +2,7 @@
 
 My attempt to reproduce the Rydberg-chain experiment of
 
-> D. Bokov, C. Kohl, S. Schmitt, V. Dunjko, *Machine learning with minimal use of quantum computers: Provable advantages in Learning Under Quantum Privileged Information (LUQPI)*, [arXiv:2601.22006](https://arxiv.org/abs/2601.22006) (2026).
+> V. Bokov, L. Kohl, S. Schmitt, V. Dunjko, *Machine learning with minimal use of quantum computers: Provable advantages in Learning Under Quantum Privileged Information (LUQPI)*, [arXiv:2601.22006](https://arxiv.org/abs/2601.22006) (2026).
 
 I am a master's student in Quantum Information at Sorbonne Université. I wrote this to understand the paper and to see how its numerical result behaves under small changes. It is not affiliated with the authors, and I may well have misread parts of their setup: corrections and comments are very welcome.
 
@@ -80,42 +80,9 @@ Hyperparameters tuned once (paper's grids):
 
 Chosen once: uniform: SVM (C, γ) = (50, 0.1), SVM+ (C, γ, C*, γ*) = (100, 0.1, 1, 1); light boundary: SVM (C, γ) = (100, 1), SVM+ (C, γ, C*, γ*) = (10, 1, 1, 1e-05); hard boundary: SVM (C, γ) = (1000, 1), SVM+ (C, γ, C*, γ*) = (1, 0.01, 100, 0.0001)
 
-## Results, 19 atoms
+## Second check, 19 atoms
 
-Hyperparameters tuned in each training set:
-
-| Training points | uniform | light boundary | hard boundary |
-|---|---|---|---|
-| 15 | +0.3 [-2.1, 2.6] 12/12 | +3.4 [-0.4, 7.2] 20/7 | +5.0 [0.0, 10.0] 18/7 |
-| 20 | +0.4 [-1.1, 1.9] 17/9 | -0.1 [-1.2, 0.9] 15/12 | +4.5 [-1.0, 10.0] 14/8 |
-| 30 | -0.1 [-1.3, 1.2] 17/9 | +0.1 [-1.3, 1.6] 16/13 | +2.1 [0.1, 4.1] 18/8 |
-| 40 | +1.0 [0.2, 1.9] 20/8 | 0.0 [-1.3, 1.2] 16/14 | +2.4 [0.7, 4.2] 24/5 |
-| 50 | +1.5 [0.5, 2.5] 16/8 | +1.1 [0.1, 2.1] 21/9 | +1.0 [0.1, 1.8] 21/9 |
-| 100 | +0.6 [0.0, 1.2] 15/13 | +0.9 [0.4, 1.4] 22/6 | +0.4 [0.0, 0.8] 19/9 |
-
-Hard boundary, privileged features from measured bitstrings:
-
-| Training points | exact | 1000 shots | 100 shots | 10 shots |
-|---|---|---|---|---|
-| 15 | +5.0 [0.0, 10.0] 18/7 | +5.1 [0.0, 10.1] 18/7 | +4.9 [-0.1, 9.9] 16/9 | +5.6 [0.2, 11.0] 16/9 |
-| 20 | +4.5 [-1.0, 10.0] 14/8 | +5.7 [-0.1, 11.5] 13/10 | +5.3 [-0.4, 10.9] 13/9 | +5.8 [-0.6, 12.1] 15/8 |
-| 30 | +2.1 [0.1, 4.1] 18/8 | +2.0 [0.0, 4.0] 17/9 | +1.9 [0.1, 3.7] 18/8 | +1.8 [-0.1, 3.7] 18/8 |
-| 40 | +2.4 [0.7, 4.2] 24/5 | +2.5 [0.8, 4.2] 24/5 | +2.0 [0.3, 3.8] 22/6 | +1.9 [0.1, 3.7] 22/5 |
-
-Hyperparameters tuned once:
-
-| Training points | uniform | light boundary | hard boundary |
-|---|---|---|---|
-| 15 | +0.9 [-0.7, 2.5] 17/12 | -1.0 [-2.5, 0.4] 14/15 | +2.9 [0.2, 5.7] 20/10 |
-| 20 | +0.5 [-1.1, 2.1] 14/16 | +0.1 [-1.6, 1.8] 16/14 | +2.7 [0.2, 5.1] 20/9 |
-| 30 | +3.2 [1.8, 4.6] 26/4 | +1.2 [0.6, 1.7] 23/7 | +0.9 [0.2, 1.6] 24/6 |
-| 40 | +0.9 [-0.2, 2.0] 18/12 | +0.7 [-0.1, 1.5] 24/6 | +0.2 [-0.4, 0.8] 18/12 |
-| 50 | +2.3 [1.1, 3.5] 24/6 | +0.6 [-0.1, 1.4] 20/7 | +0.4 [-0.2, 0.9] 18/10 |
-| 100 | +3.1 [2.4, 3.9] 27/2 | +0.9 [0.6, 1.1] 26/3 | -0.2 [-0.4, 0.0] 9/18 |
-
-Chosen once: uniform: SVM (C, γ) = (10, 0.1), SVM+ (C, γ, C*, γ*) = (1, 0.1, 1, 1e-05); light boundary: SVM (C, γ) = (1000, 0.1), SVM+ (C, γ, C*, γ*) = (1, 0.01, 100, 1e-05); hard boundary: SVM (C, γ) = (2500, 0.1), SVM+ (C, γ, C*, γ*) = (1, 0.01, 100000, 1)
-
-![Reproduction, 19 atoms](figures/reproduction_19atoms.png)
+The 19-atom set is solved exactly (no DMRG), so it checks that the 31-atom pattern is not an artefact of the approximate method. It shows the same pattern: with hard-boundary sampling and per-set tuning, +5.0 points at 15, +2.1 [0.1, 4.1] at 30 and +2.4 [0.7, 4.2] at 40, fading by 100; with the paper's protocol, +2.9 [0.2, 5.7] at 15 and +2.7 [0.2, 5.1] at 20, close to the paper. Full tables are in `results/summary_19atoms.csv` and the figure in [`figures/reproduction_19atoms.png`](figures/reproduction_19atoms.png).
 
 ## Differences from the paper, so please compare with care
 
@@ -131,7 +98,7 @@ Chosen once: uniform: SVM (C, γ) = (10, 0.1), SVM+ (C, γ, C*, γ*) = (1, 0.1, 
 ```bash
 pip install -r requirements.txt
 python tests/test_checks.py                       # about a minute
-python scripts/run_experiments.py --system 31     # about 4 minutes on 4 cores
+python scripts/run_experiments.py --system 31     # about 4 minutes on 4 cores, longer on a laptop
 python scripts/run_experiments.py --system 19
 python scripts/make_figures.py
 ```
